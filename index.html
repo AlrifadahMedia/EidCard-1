@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ar"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;بطاقة تهنئة العيد&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { text-align: center; font-family: Arial, sans-serif; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>@font-face {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Mada';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>src: url('alfont_com_مدى-عريض.ttf') format('truetype');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#card-container { position: relative; display: inline-block; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#name-input { margin: 10px; padding: 5px; font-size: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#download-btn { padding: 10px 20px; background: green; color: white; border: none; cursor: pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>canvas { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;اكتب اسمك لتحصل على بطاقة تهنئة العيد&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="name-input" placeholder="اكتب اسمك هنا"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="download-btn"&gt;تحميل البطاقة&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;br&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="card-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;img id="card-image" src="eid_card.jpg" width="300" alt="بطاقة العيد"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>onerror="alert('⚠️ خطأ: لم يتم العثور على الصورة! تأكد من وجود eid_card.jpg في نفس المجلد.')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;canvas id="canvas"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById("download-btn").addEventListener("click", async function () {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let name = document.getElementById("name-input").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!name) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert("يرجى إدخال الاسم أولاً");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const madaFont = new FontFace('Mada', 'url(alfont_com_مدى-عريض.ttf)');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>await madaFont.load();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.fonts.add(madaFont);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let img = document.getElementById("card-image");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let canvas = document.getElementById("canvas");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let ctx = canvas.getContext("2d");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let scaleFactor = 5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>canvas.width = img.width * scaleFactor;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>canvas.height = img.height * scaleFactor;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.drawImage(img, 0, 0, canvas.width, canvas.height);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillStyle = "white"; // ✅ اللون الأبيض</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.textAlign = "center";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.font = `${18 * scaleFactor}px 'Mada'`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillText(name, canvas.width / 2, canvas.height - 360);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let link = document.createElement("a");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>link.download = "eid_card.png";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>link.href = canvas.toDataURL("image/png", 1.0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>link.click();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
